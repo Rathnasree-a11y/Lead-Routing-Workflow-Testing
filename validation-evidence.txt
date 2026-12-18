@@ -1,0 +1,38 @@
+TASK 4 VALIDATION EVIDENCE (LOCAL SIMULATION ONLY)
+
+T01 - Normal input
+- Source: supplied practice-data.csv (24 rows, 5 fields).
+- Observed: 24 records processed; output contains assigned_owner and workflow_status for each record.
+- Result: PASS.
+
+T02 - Empty input
+- Synthetic test input: [] (no records).
+- Expected: zero processed, no crash.
+- Observed: route_records([]) returned ([], []).
+- Result: PASS.
+
+T03 - Constraint violation
+- Synthetic test record: event_id=SYNTH-BAD-001, lead_id=SYNTH-LEAD-001, segment=Enterprise, status=unknown, attempt=1.
+- Expected: reject invalid status.
+- Observed: rejected with reason "invalid status: unknown"; no output route created.
+- Result: PASS.
+
+T04 - Repeated event / duplicate delivery
+- Synthetic test input: two records with identical event_id=SYNTH-DUP-001.
+- Expected: process first occurrence once and ignore duplicate.
+- Observed: first occurrence accepted; second ignored as duplicate event_id.
+- Result: PASS.
+
+T05 - Failure recovery
+- Synthetic local simulation event: SYNTH-RETRY-001.
+- Expected: retry after a transient failure and recover without contacting any real service.
+- Observed: first simulated attempt failed; second simulated attempt succeeded.
+- Result: PASS.
+
+Note: T02-T05 use clearly labeled synthetic test cases. No real API, customer, account, email, or production system was contacted.
+
+SCRIPT EXECUTION CHECK
+Input records: 24
+Processed records: 24
+Rejected/ignored records: 0
+Retry simulation: Recovered successfully

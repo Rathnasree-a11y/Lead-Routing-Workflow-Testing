@@ -1,0 +1,9 @@
+{
+  "event_id": "SYNTH-RETRY-001",
+  "attempt_log": [
+    "Simulated transient failure",
+    "Recovered: processed successfully"
+  ],
+  "final_result": "Recovered successfully",
+  "real_outreach": false
+}

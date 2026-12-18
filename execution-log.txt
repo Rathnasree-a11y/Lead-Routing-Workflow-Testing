@@ -1,0 +1,4 @@
+Input records: 24
+Processed records: 24
+Rejected/ignored records: 0
+Retry simulation: Recovered successfully
