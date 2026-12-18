@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (24 supplied records),All 24 valid records processed; routing fields populated.,24 records processed; all 24 have assigned_owner and workflow_status.,PASS,workflow-output.csv; normal-test-log.txt
+T02,Missing or empty input,Empty input produces zero processed records without crashing.,Empty list returned 0 processed and 0 rejected; workflow remains stable.,PASS,validation-evidence.txt; T02
+T03,Constraint violation (invalid status),Record with status outside open/pending/closed is rejected; no route assigned.,"Synthetic record with status=unknown rejected with reason ""invalid status: unknown"".",PASS,validation-evidence.txt; T03
